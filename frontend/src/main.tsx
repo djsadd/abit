@@ -1,0 +1,23 @@
+import { StrictMode, lazy, Suspense } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter, Route, Routes } from 'react-router'
+import { MotionConfig } from 'motion/react'
+import './i18n'
+import './styles.css'
+import './admissions.css'
+import App from './App'
+
+const Admin = lazy(() => import('./components/Admin'))
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <Routes>
+          <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
+          <Route path="/*" element={<App />} />
+        </Routes>
+      </BrowserRouter>
+    </MotionConfig>
+  </StrictMode>,
+)
