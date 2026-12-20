@@ -77,7 +77,7 @@ export default function Catalog() {
                 <input type="search" placeholder={t('guide.search')} value={q} onChange={e => set('q', e.target.value || null)} aria-label={t('p.search')} />
               </label>
               <button className="saved-filter" aria-pressed={onlySaved} onClick={() => set('saved', onlySaved ? null : '1')}>
-                <Icon name="save" />{tr({ru:'Избранное',kk:'Таңдаулылар',en:'Saved'})} · {savedCount}
+                <Icon name="save" /><span className="saved-filter__label">{tr({ru:'Избранное',kk:'Таңдаулылар',en:'Saved'})} · </span>{savedCount}
               </button>
               {isB && !hasScore && <Link className="inline-link" to="/calculator">{t('nav.calc')} <Icon name="diagonal" size={16} /></Link>}
               {isB && hasScore && (
