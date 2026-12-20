@@ -67,3 +67,11 @@ npm run dev
 - стоимость магистратуры, PhD и MBA: на сайте вуза её нет.
 
 Казахские тексты стоит вычитать носителю языка.
+
+# abit
+
+Ветка `main` содержит исходную версию сайта и локальную галерею. Каждая концепция хранится в отдельной ветке вместе с анимированной презентацией.
+
+- [TAU Pulse](https://github.com/djsadd/abit/tree/design/pulse) — версия с обновлёнными внутренними страницами, подбором программ и профориентационным тестом.
+- [TAU Edition](https://github.com/djsadd/abit/tree/design/edition)
+- [TAU Orbit](https://github.com/djsadd/abit/tree/design/orbit)
