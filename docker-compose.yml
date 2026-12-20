@@ -22,5 +22,23 @@ services:
       timeout: 3s
       retries: 6
 
+  edition:
+    profiles: ["concepts"]
+    build: "https://github.com/djsadd/abit.git#3208816fa5118548e288bf6abb236de5db9ec406:frontend"
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5174:80"
+
+  orbit:
+    profiles: ["concepts"]
+    build: "https://github.com/djsadd/abit.git#bdca2e3f3aa9769454a1fb131a197af1850fdf88:frontend"
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5176:80"
+
 volumes:
   leads:
