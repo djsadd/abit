@@ -7,6 +7,8 @@ import '../preroll.css'
 
 /** Сколько заставка стоит на экране, прежде чем уехать вверх. */
 const HOLD_MS = 2900
+/** Уход вверх длится 0,6 с; дольше ждать animationend не стоит. */
+const LEAVE_MAX_MS = 900
 
 type Phase = 'off' | 'on' | 'leaving'
 
@@ -36,8 +38,11 @@ export default function Preroll() {
   }, [active])
 
   useEffect(() => {
-    if (phase !== 'on') return
-    const timer = window.setTimeout(() => setPhase('leaving'), HOLD_MS)
+    if (phase === 'off') return
+    // Из «leaving» убираем и без animationend: его не будет, если анимации выключены посреди заставки.
+    const timer = phase === 'on'
+      ? window.setTimeout(() => setPhase('leaving'), HOLD_MS)
+      : window.setTimeout(() => setPhase('off'), LEAVE_MAX_MS)
     return () => window.clearTimeout(timer)
   }, [phase])
 
