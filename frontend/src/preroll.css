@@ -1,0 +1,23 @@
+/* Заставка при первом заходе: логотип и волк (анимация внутри assets/preroll.svg). */
+.preroll {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center; align-content: center; gap: clamp(14px, 3vh, 32px);
+  background: var(--paper);
+}
+.preroll__art { width: min(88vw, 1100px); }
+.preroll__art svg { display: block; width: 100%; height: auto; }
+.preroll__cap {
+  color: #7D183F; font-weight: 600; font-size: clamp(12px, 1.4vw, 18px);
+  letter-spacing: .14em; text-transform: uppercase; text-align: center;
+  animation: preroll-cap .6s ease-out 1.4s both;
+}
+.preroll__skip {
+  position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vh, 40px);
+  padding: .55em 1.1em; border: 1px solid rgba(125, 24, 63, .35); background: none;
+  color: #7D183F; font-size: 14px; font-weight: 500;
+}
+.preroll__skip:hover { border-color: #7D183F; }
+.preroll.is-leaving { pointer-events: none; animation: preroll-leave .6s cubic-bezier(.7, 0, .2, 1) forwards; }
+
+@keyframes preroll-cap { from { opacity: 0; transform: translateY(8px); } }
+@keyframes preroll-leave { to { transform: translateY(-100%); } }

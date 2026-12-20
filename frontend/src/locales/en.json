@@ -3,6 +3,8 @@
   "app.loading": "Loading…",
   "app.loadErr": "Couldn’t load the data. Check your connection and try again.",
   "app.retry": "Reload",
+  "preroll.caption": "Turan-Astana University",
+  "preroll.skip": "Skip",
   "nav.calc": "UNT calculator",
   "nav.programs": "Programs",
   "nav.quiz": "Quiz",

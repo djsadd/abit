@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="preroll-art" viewBox="-40 20 3320 1000" role="img" aria-label="TAU">
+<style>
+.preroll-art .pr-p,.preroll-art .pr-f{transform-box:fill-box;transform-origin:center;animation:var(--pr-a) var(--pr-t,.6s) cubic-bezier(.2,1.25,.4,1) var(--pr-d,0s) both}
+.preroll-art .pr-logo path,.preroll-art .pr-logo polygon{fill:#7D183F;stroke:#D6D6D6;stroke-width:26;stroke-linejoin:miter;paint-order:stroke}
+.preroll-art .pr-logo .pr-y{fill:#FFD500}
+.preroll-art .pr-t1{--pr-a:pr-down;--pr-d:.1s}
+.preroll-art .pr-t2{--pr-a:pr-up;--pr-d:.18s}
+.preroll-art .pr-a{--pr-a:pr-grow;--pr-d:.35s;transform-origin:50% 100%;--pr-t:.65s}
+.preroll-art .pr-u{--pr-a:pr-rise;--pr-d:.55s}
+.preroll-art .pr-u2{--pr-a:pr-corner;--pr-d:.7s}
+.preroll-art .pr-y{--pr-a:pr-snap;--pr-d:1.1s;--pr-t:.4s}
+.preroll-art .pr-ring{fill:none;stroke:#FFD500;stroke-width:14;transform-box:fill-box;transform-origin:center;animation:pr-ring .7s ease-out 1.38s both}
+.preroll-art .pr-f{--pr-a:pr-facet;--pr-t:.55s;--pr-d:calc(1.3s + var(--i) * .03s)}
+.preroll-art .pr-f.pr-d{fill:#5E0F2E;stroke:#5E0F2E}
+.preroll-art .pr-f.pr-m{fill:#7D183F;stroke:#7D183F}
+.preroll-art .pr-f.pr-l{fill:#9A2650;stroke:#9A2650}
+.preroll-art .pr-f.pr-x{fill:#B7406A;stroke:#B7406A}
+.preroll-art .pr-f.pr-k{fill:#3F0A1F;stroke:#3F0A1F}
+.preroll-art .pr-f{stroke-width:2;stroke-linejoin:round}
+.preroll-art .pr-howl{transform-box:view-box;transform-origin:330px 1000px;animation:pr-howl .7s cubic-bezier(.3,0,.2,1) 2.2s both}
+.preroll-art .pr-eye{fill:#FFD500;animation:pr-eye 1s ease-out 1.8s both}
+.preroll-art .pr-arc{fill:none;stroke:#FFD500;stroke-width:16;stroke-linecap:round;opacity:0;animation:pr-arc .9s ease-out calc(2.35s + var(--i) * .12s) both}
+@keyframes pr-down{from{transform:translateY(-70%);opacity:0}}
+@keyframes pr-up{from{transform:translateY(70%);opacity:0}}
+@keyframes pr-grow{from{transform:scaleY(0)}}
+@keyframes pr-rise{from{transform:translateY(45%);opacity:0}}
+@keyframes pr-corner{from{transform:translate(80%,-80%) rotate(40deg);opacity:0}}
+@keyframes pr-snap{0%{transform:translate(-260%,-180%) rotate(-200deg) scale(.4);opacity:0}70%{transform:scale(1.25);opacity:1}}
+@keyframes pr-ring{0%{transform:scale(.2);opacity:0}10%{opacity:1}100%{transform:scale(2.4);opacity:0}}
+@keyframes pr-facet{from{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.3);opacity:0}}
+@keyframes pr-howl{40%{transform:rotate(-7deg)}100%{transform:rotate(-5deg)}}
+@keyframes pr-eye{0%{opacity:0;fill:#7D183F}40%{opacity:1;fill:#7D183F}70%{fill:#FFF3A0}100%{fill:#FFD500}}
+@keyframes pr-arc{0%{opacity:0;transform:scale(.7)}30%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.preroll-art *{animation:none!important}}
+</style>
+<defs><clipPath id="pr-cut"><rect x="-400" y="-400" width="2000" height="1400"/></clipPath></defs>
+
+<g clip-path="url(#pr-cut)" transform="translate(190 0)">
+ <g class="pr-howl">
+  <g transform="rotate(-28 330 900)">
+   <polygon class="pr-f pr-m" style="--i:0;--x:-260px;--y:-220px;--r:-80deg" points="240,360 330,130 420,300"/>
+   <polygon class="pr-f pr-k" style="--i:1;--x:-200px;--y:-300px;--r:60deg" points="290,310 328,185 385,290"/>
+   <polygon class="pr-f pr-l" style="--i:2;--x:120px;--y:-320px;--r:90deg" points="420,300 490,160 560,340"/>
+   <polygon class="pr-f pr-k" style="--i:3;--x:160px;--y:-260px;--r:-70deg" points="455,295 488,210 525,325"/>
+   <polygon class="pr-f pr-l" style="--i:4;--x:-300px;--y:-60px;--r:45deg" points="240,360 420,300 400,520"/>
+   <polygon class="pr-f pr-x" style="--i:5;--x:60px;--y:-240px;--r:-120deg" points="420,300 560,340 400,520"/>
+   <polygon class="pr-f pr-l" style="--i:6;--x:260px;--y:-200px;--r:70deg" points="560,340 670,430 560,610"/>
+   <polygon class="pr-f pr-m" style="--i:7;--x:-120px;--y:180px;--r:-50deg" points="560,340 560,610 400,520"/>
+   <polygon class="pr-f pr-x" style="--i:8;--x:360px;--y:-120px;--r:110deg" points="670,430 1010,470 960,570"/>
+   <polygon class="pr-f pr-l" style="--i:9;--x:320px;--y:60px;--r:-90deg" points="670,430 960,570 700,590"/>
+   <polygon class="pr-f pr-m" style="--i:10;--x:220px;--y:160px;--r:60deg" points="670,430 700,590 560,610"/>
+   <polygon class="pr-f pr-k" style="--i:11;--x:420px;--y:-40px;--r:-160deg" points="1010,470 1045,520 960,570"/>
+   <polygon class="pr-f pr-k" style="--i:12;--x:380px;--y:200px;--r:80deg" points="700,590 960,570 900,640"/>
+   <polygon class="pr-f pr-m" style="--i:13;--x:300px;--y:300px;--r:-60deg" points="700,590 900,640 760,690"/>
+   <polygon class="pr-f pr-l" style="--i:14;--x:160px;--y:280px;--r:100deg" points="560,610 700,590 760,690"/>
+   <polygon class="pr-f pr-d" style="--i:15;--x:60px;--y:340px;--r:-40deg" points="560,610 760,690 520,740"/>
+   <polygon class="pr-f pr-m" style="--i:16;--x:-200px;--y:220px;--r:70deg" points="400,520 560,610 520,740"/>
+   <polygon class="pr-f pr-d" style="--i:17;--x:-340px;--y:40px;--r:-100deg" points="240,360 400,520 180,620"/>
+   <polygon class="pr-f pr-m" style="--i:18;--x:-300px;--y:200px;--r:50deg" points="180,620 400,520 330,760"/>
+   <polygon class="pr-f pr-l" style="--i:19;--x:-100px;--y:320px;--r:-80deg" points="400,520 520,740 330,760"/>
+   <polygon class="pr-f pr-d" style="--i:20;--x:160px;--y:360px;--r:120deg" points="520,740 620,850 330,760"/>
+   <polygon class="pr-f pr-m" style="--i:21;--x:280px;--y:320px;--r:-110deg" points="520,740 760,690 620,850"/>
+   <polygon class="pr-f pr-l" style="--i:22;--x:-360px;--y:260px;--r:40deg" points="180,620 330,760 40,1300"/>
+   <polygon class="pr-f pr-m" style="--i:23;--x:200px;--y:380px;--r:-30deg" points="330,760 620,850 720,1350"/>
+   <polygon class="pr-f pr-d" style="--i:24;--x:-60px;--y:420px;--r:60deg" points="330,760 720,1350 40,1300"/>
+   <polygon class="pr-f pr-x" style="--i:25;--x:340px;--y:260px;--r:80deg" points="760,690 690,800 830,790"/>
+   <polygon class="pr-f pr-l" style="--i:26;--x:300px;--y:380px;--r:-70deg" points="690,800 620,900 780,910"/>
+   <polygon class="pr-f pr-d" style="--i:27;--x:-380px;--y:120px;--r:90deg" points="180,620 70,700 170,770"/>
+   <polygon class="pr-eye" points="578,452 650,468 594,494"/>
+   <path class="pr-arc" style="--i:0" d="M1087 478 A60 60 0 0 1 1087 562"/>
+   <path class="pr-arc" style="--i:1" d="M1123 442 A110 110 0 0 1 1123 598"/>
+   <path class="pr-arc" style="--i:2" d="M1158 407 A160 160 0 0 1 1158 633"/>
+  </g>
+ </g>
+</g>
+
+<g class="pr-logo" transform="translate(1340 330)">
+ <polygon class="pr-p pr-t1" points="14,21 526,21 526,113 316,113 316,244 224,316 224,113 14,113"/>
+ <polygon class="pr-p pr-t2" points="224,474 316,402 316,638 224,638"/>
+ <polygon class="pr-p pr-a" points="650,637 955,30 1155,428 1052,428 955,235 753,637"/>
+ <path class="pr-p pr-u" d="M1384 20 H1476 V385 A164 164 0 0 0 1804 385 H1896 A256 256 0 0 1 1384 385 Z"/>
+ <polygon class="pr-p pr-u2" points="1804,99 1896,27 1896,265 1804,265"/>
+ <polygon class="pr-p pr-y" points="1063,569 1105,552 1218,552 1260,636 1155,636"/>
+ <circle class="pr-ring" cx="1160" cy="594" r="90"/>
+</g>
+</svg>

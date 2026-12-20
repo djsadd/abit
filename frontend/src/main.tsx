@@ -7,6 +7,7 @@ import './styles.css'
 import './admissions.css'
 import './inside.css'
 import App from './App'
+import Preroll from './components/Preroll'
 
 const Admin = lazy(() => import('./components/Admin'))
 
@@ -14,6 +15,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
+        <Preroll />
         <Routes>
           <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
           <Route path="/*" element={<App />} />
