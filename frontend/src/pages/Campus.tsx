@@ -4,6 +4,7 @@ import { useStore } from '../lib/store'
 import PageHero from '../components/PageHero'
 import Dorms from '../components/Dorms'
 import Gallery from '../components/Gallery'
+import CampusTour from '../components/CampusTour'
 import Why from '../components/Why'
 import { Reveal } from '../components/ui'
 
@@ -13,7 +14,8 @@ export default function Campus() {
   return (
     <>
       <PageHero art="shoe" photo="campus" title={t('campus.title')} crumbs={[['/campus', t('nav.campus')]]}>
-        <Link className="btn btn--gold" to="#dorm">{t('nav.dorm')}</Link>
+        <CampusTour />
+        <Link className="btn btn--line" to="#dorm">{t('nav.dorm')}</Link>
         <Link className="btn btn--line" to="#life">{t('guide.campus')}</Link>
       </PageHero>
       <Dorms dorms={content.dorms} />

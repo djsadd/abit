@@ -5,6 +5,14 @@ import { Photo, photoUrl, type PhotoName } from '../lib/photos'
 
 export interface Shot { name: PhotoName; caption: string; wide?: boolean; tall?: boolean }
 
+// Учитываем ширину двух колонок, кадрирование по высоте и увеличение при наведении.
+function gallerySizes(shot: Shot, lastEven: boolean) {
+  const tablet = shot.wide || lastEven ? '100vw' : '50vw'
+  const desktop = shot.wide ? 'clamp(820px, 65vw, 960px)' : 'min(34vw, 480px)'
+  const minWidth = shot.name === 'library' ? 720 : 380
+  return `(max-width: 620px) max(${minWidth}px, 100vw), (max-width: 960px) max(${minWidth}px, ${tablet}), max(${minWidth}px, ${desktop})`
+}
+
 /** Мозаика фото; по клику — полноэкранный просмотр со стрелками. */
 export default function Gallery({ shots }: { shots: Shot[] }) {
   const { t } = useTranslation()
@@ -28,7 +36,9 @@ export default function Gallery({ shots }: { shots: Shot[] }) {
         {shots.map((s, i) => (
           <li key={s.name} className={(s.wide ? 'is-wide ' : '') + (s.tall ? 'is-tall' : '')}>
             <button type="button" onClick={() => setOpen(i)} aria-label={s.caption}>
-              <span className="gallery__img"><Photo name={s.name} sizes="(max-width: 700px) 100vw, 40vw" /></span>
+              <span className="gallery__img">
+                <Photo name={s.name} sizes={gallerySizes(s, i === shots.length - 1 && shots.length % 2 === 0)} />
+              </span>
               <span className="gallery__cap">{s.caption}</span>
             </button>
           </li>

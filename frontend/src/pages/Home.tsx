@@ -9,6 +9,7 @@ import { matchesProgram } from '../lib/search'
 import Hero, { Shortcuts } from '../components/Hero'
 import Facts from '../components/Facts'
 import Gallery from '../components/Gallery'
+import CampusTour from '../components/CampusTour'
 import Icon from '../components/Icon'
 
 function ProgramFinder() {
@@ -85,7 +86,10 @@ export default function Home() {
       <section className="wrap life">
         <div className="section-row">
           <h2>{t('guide.campus')}</h2>
-          <Link to="/campus">{t('campus.title')} <Icon name="arrow" /></Link>
+          <div className="life__links">
+            <CampusTour />
+            <Link to="/campus">{t('campus.title')} <Icon name="arrow" /></Link>
+          </div>
         </div>
         <Gallery shots={[
           { name: 'dance', caption: t('gal.dance'), wide: true, tall: true },
