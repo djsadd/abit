@@ -73,6 +73,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Facts facts={content.facts} />
       <Shortcuts />
       <ProgramFinder />
       <section className="wrap">
@@ -96,7 +97,6 @@ export default function Home() {
           { name: 'library', caption: t('gal.library') },
         ]} />
       </section>
-      <Facts facts={content.facts} />
       <section className="wrap help">
         <h2>{t('home.ctaH')}</h2>
         <Link className="btn btn--wine btn--lg" to="/contacts#apply">{t('hero.consult')}</Link>

@@ -1,41 +1,34 @@
-import { useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import { useLang } from '../lib/hooks'
 import { useStore } from '../lib/store'
 import Icon from './Icon'
 
-const slides = [
-  ['welcome', 'guide.welcome', 'guide.intro', '/#programs', 'guide.choose', '/admission', 'steps.title'],
-  ['hero-stairs', 'g.title', 'guide.aid', '/grants', 'home.grantsMore', '/calculator', 'nav.calc'],
-  ['campus', 'guide.campus', 'guide.dorm', '/campus', 'campus.title', '/contacts', 'nav.contacts'],
-] as const
-
 export default function Hero() {
   const { t } = useTranslation()
-  const [index, setIndex] = useState(0)
-  const [photo, title, intro, primary, action, secondary, other] = slides[index]
-  const move = (by: number) => setIndex(i => (i + by + slides.length) % slides.length)
+  const { lang } = useLang()
   return (
-    <section className={'welcome welcome--' + photo} aria-label={t('guide.campaign')}>
-      <img key={photo} className="welcome__image" src={`/photos/${photo}.webp`} alt="" fetchPriority="high" />
-      <div className="wrap welcome__in">
-        <div className="welcome__copy" aria-live="polite">
-          <span className="eyebrow">{t('guide.campaign')}</span>
-          <h1>{t(title)}</h1>
-          <p>{t(intro)}</p>
-          <div className="welcome__links">
-            <Link className="btn btn--wine btn--lg" to={primary}>{t(action)} <Icon name="arrow" /></Link>
-            <Link className="btn btn--line btn--lg" to={secondary}>{t(other)}</Link>
-          </div>
+    <section className="wrap edition">
+      <div className="editorial">
+        <div className="rubric">{t('guide.campaign')}</div>
+        <h1>{lang === 'kk' ? <>TAU-ға <em>түс</em></> :
+          <>{lang === 'en' ? 'Join' : 'Поступай'} <em>{lang === 'ru' && 'в '}TAU</em></>}</h1>
+        <p>{t('guide.intro')}</p>
+        <div className="actions">
+          <Link to="/#programs" className="btn btn--wine btn--lg">{t('guide.choose')} <Icon name="arrow" /></Link>
+          <Link to="/admission">{t('steps.title')} <Icon name="diagonal" size={16} /></Link>
         </div>
-        <div className="welcome__bottom">
-          <button aria-label={t('guide.prev')} onClick={() => move(-1)}><Icon name="arrow" /></button>
-          <button aria-label={t('guide.next')} onClick={() => move(1)}><Icon name="arrow" /></button>
-          <span className="position">0{index + 1}<span><i style={{ width: (index + 1) / slides.length * 100 + '%' }} /></span>
-            <span>0{slides.length}</span>
-          </span>
-          <span className="city"><Icon name="pin" size={18} />{t('guide.city')}</span>
-        </div>
+      </div>
+      <div className="arch" aria-hidden="true">
+        <figure><img src="/photos/edition.webp" alt="" fetchPriority="high" /></figure>
+        <svg className="seal" viewBox="0 0 150 150">
+          <defs><path id="sealPath" d="M75 75m-53 0a53 53 0 1 1 106 0a53 53 0 1 1-106 0"/></defs>
+          <circle cx="75" cy="75" r="70" fill="none" stroke="currentColor"/>
+          <text><textPath href="#sealPath" textLength="332">TURAN-ASTANA UNIVERSITY • EST. 1998 • </textPath></text>
+          <path d="M75 29 Q78 72 120 75 Q78 78 75 121 Q72 78 30 75 Q72 72 75 29" fill="currentColor"/>
+          <path d="M49 49 101 101M49 101 101 49" stroke="currentColor" strokeWidth="2" />
+        </svg>
+        <small>TAU &nbsp; / &nbsp; {t('guide.city')}</small>
       </div>
     </section>
   )
@@ -52,12 +45,12 @@ export function Shortcuts() {
   const { content } = useStore()
   return (
     <div className="wrap shortcuts">
-      {tools.map(([url, title, caption]) => (
+      {tools.map(([url, title, caption], i) => (
         <Link key={url} to={url} className="shortcut">
+          <span className="chapter">0{i + 1}</span>
           <h2>{t(title)}</h2>
           <p>{t(caption, { n: content.quiz.length })}</p>
-          <span className="shortcut__arrow"><Icon name="arrow" size={19} /></span>
-          <span className="shortcut__art" aria-hidden="true" />
+          <span className="shortcut__arrow"><Icon name="diagonal" size={24} /></span>
         </Link>
       ))}
     </div>
