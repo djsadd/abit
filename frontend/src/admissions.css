@@ -6,7 +6,8 @@
 .mast__in { min-height: 84px; justify-content: space-between; gap: 24px; }
 .brand, .mast a { text-decoration: none; }
 .brand { gap: 14px; }
-.wordmark { width: 87px; color: var(--print); }
+/* На светлом фоне показываем знак до белой подписи, название набрано рядом. */
+.wordmark { width: 98px; aspect-ratio: 1910 / 654; object-fit: cover; object-position: top; flex: none; }
 .brand__name { font-size: 14px; font-weight: 650; line-height: 1.16; letter-spacing: -.02em; border-left: 1px solid #d7d9df; padding-left: 14px; }
 .brand__name small { display: block; font-size: inherit; font-weight: 420; }
 .mast__nav, .mast__actions { gap: clamp(18px, 2vw, 36px); font-size: 15px; letter-spacing: -.015em; font-weight: 500; }
@@ -21,8 +22,8 @@
 .language:focus-within { outline: 2px solid var(--stamp); outline-offset: 4px; }
 .mast__cta { font-size: 14px; padding: 14px 19px; gap: 14px; }
 .mast .mobile-toggle, .mobile-nav { display: none; }
-.foot .wordmark { color: white; }
-.foot .brand__name { border-color: #ffffff52; }
+.foot .brand { width: min(172px, 100%); }
+.foot .brand img { width: 100%; height: auto; }
 
 .directions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:16px; }
 /* Поиск и разделы главной */
@@ -91,7 +92,7 @@
   .mast__cta { padding: 13px; gap: 8px; }
   .brand { gap: 10px; }
   .brand__name { padding-left: 10px; font-size: 13px; }
-  .wordmark { width: 75px; }
+  .wordmark { width: 86px; }
 }
 @media (max-width: 1120px) {
   .mast__nav { display: none; }
@@ -113,7 +114,7 @@
   .mast__in { min-height: 66px; }
   .mast__actions { gap: 15px; }
   .brand__name { font-size: 11px; }
-  .wordmark { width: 64px; }
+  .wordmark { width: 72px; }
   .section-row { margin-bottom: 19px; gap: 12px; }
   .hero-tabs :is(button, a) { font-size: 14px; padding: 10px 12px; }
   .directions img { max-width: 78px; }
@@ -128,6 +129,7 @@
   .mast__in { gap: 6px; }
   .brand { gap: 6px; }
   .brand__name { padding-left: 6px; }
+  .wordmark { width: 64px; }
 }
 
 

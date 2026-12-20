@@ -293,9 +293,6 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 /* ---------- подвал ---------- */
 .foot { background: var(--lead); color: rgba(247,247,244,.75); font-size: .88rem; padding: 48px 0 24px; }
 .foot__grid { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr .8fr; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid rgba(247,247,244,.25); }
-.foot .brand { color: var(--paper); }
-.foot .brand__name small { color: rgba(247,247,244,.7); }
-.foot .brand__logo { border-color: var(--paper); }
 .foot__slogan { margin-top: 14px; font-weight: 700; color: var(--paper); font-size: 1.1rem; max-width: 20ch; letter-spacing: -0.01em; }
 .foot__nav, .foot__contacts, .foot__social { display: grid; gap: 8px; align-content: start; }
 .foot a { color: var(--paper); text-decoration: none; }

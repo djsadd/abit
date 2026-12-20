@@ -16,14 +16,6 @@ export const NAV = [
   ['/quiz', 'guide.quiz'],
 ] as const
 
-export function Logo() {
-  return (
-    <svg className="wordmark" viewBox="0 0 104 38" fill="currentColor" aria-label="TAU" role="img">
-      <path d="M0 1H34V9H22V37H12V9H0ZM26 37 43 1H53L70 37H59L48 12 37 37ZM68 1H78V21Q78 29 86 29T94 21V1H104V22Q104 38 86 38T68 22Z" />
-    </svg>
-  )
-}
-
 function ScrollPulse() {
   const line = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -95,7 +87,8 @@ export default function Header() {
     <header className="mast" ref={header}>
       <div className="wrap mast__in">
         <Link className="brand" to="/">
-          <Logo /><span className="brand__name">Turan-Astana<small>University</small></span>
+          <img className="wordmark" src="/tau-burgundy.png" alt="TAU" />
+          <span className="brand__name">Turan-Astana<small>University</small></span>
         </Link>
         <nav className="mast__nav" aria-label={t('nav.menu')}>
           {NAV.slice(0, 5).map(([to, key], i) => groups[i] ? (
