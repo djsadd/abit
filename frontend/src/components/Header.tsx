@@ -49,9 +49,26 @@ function ScrollPulse() {
 }
 
 export default function Header() {
+  const { t } = useTranslation()
+  const { content } = useStore()
+  return (
+    <>
+      <div className="university-bar">
+        <div className="wrap">
+          <a href={content.contacts.links.site} target="_blank" rel="noopener">
+            {t('nav.official')}
+            <span>tau-edu.kz <Icon name="diagonal" size={16} /></span>
+          </a>
+        </div>
+      </div>
+      <MainNav />
+    </>
+  )
+}
+
+function MainNav() {
   const { t, i18n } = useTranslation()
   const { lang } = useLang()
-  const { content } = useStore()
   const location = useLocation()
   const [menu, setMenu] = useState('')
   const header = useRef<HTMLElement>(null)
@@ -118,7 +135,6 @@ export default function Header() {
         {menu === 'mobile' && <nav className="flyout mobile-nav" aria-label={t('nav.menu')}>
           {NAV.map(([url, key]) => <Link to={url} key={url}>{t(key)} <Icon name="arrow" size={18} /></Link>)}
           <Link to="/contacts#apply">{t('hero.consult')} <Icon name="diagonal" /></Link>
-          <a href={content.contacts.links.site} target="_blank" rel="noopener">{t('foot.official')} <Icon name="diagonal" /></a>
         </nav>}
       </div>
       <ScrollPulse />

@@ -1,4 +1,18 @@
 /* Общая навигация */
+.university-bar { background: var(--lead); color: white; }
+.university-bar .wrap { display: flex; }
+.university-bar a {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 36px;
+  font-size: 13px; font-weight: 500; text-decoration: none;
+}
+.university-bar span {
+  display: inline-flex; align-items: center; gap: 5px; padding-left: 12px;
+  border-left: 1px solid #ffffff55; white-space: nowrap; line-height: 1; font-weight: 650; color: var(--lime);
+}
+.university-bar a:focus-visible { outline-color: var(--lime); outline-offset: -2px; }
+.university-bar a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.university-bar svg { transition: transform .2s var(--ease); }
+.university-bar a:hover svg { transform: translate(2px, -2px); }
 .mast { position: sticky; top: 0; z-index: 50; background: white; box-shadow: 0 1px 0 #1720390e; }
 .mast__in, .brand, .mast__nav, .mast__actions, .mast button, .language, .flyout a {
   display: flex; align-items: center;
@@ -97,7 +111,7 @@
 @media (max-width: 1120px) {
   .mast__nav { display: none; }
   .mast .mobile-toggle, .mast .mobile-nav { display: flex; }
-  .mobile-nav { flex-direction: column; width: min(100%, 390px); left: auto; right: 0; max-height: calc(100dvh - 76px); overflow: auto; }
+  .mobile-nav { flex-direction: column; width: min(100%, 390px); left: auto; right: 0; max-height: calc(100dvh - 112px); overflow: auto; }
   .mast__in { min-height: 72px; }
   .mast__actions { gap: 22px; }
   .finder form { max-width: none; }
@@ -109,6 +123,7 @@
   .calculator { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 @media (max-width: 680px) {
+  .university-bar .wrap { justify-content: center; }
   .wrap { padding-inline: 18px; }
   .mast__cta, .city { display: none; }
   .mast__in { min-height: 66px; }
@@ -126,6 +141,8 @@
 }
 
 @media (max-width: 370px) {
+  .university-bar a { font-size: 12px; gap: 8px; }
+  .university-bar span { padding-left: 8px; }
   .mast__in { gap: 6px; }
   .brand { gap: 6px; }
   .brand__name { padding-left: 6px; }
