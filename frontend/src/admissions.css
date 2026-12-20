@@ -179,6 +179,46 @@ main { overflow-wrap: anywhere; }
 /* Импульс */
 :root { --lime: #d4ff39; --print: #7c0028; --print-dark: #52051d; --lead: #171318; --marker: var(--lime); --line: 1.5px solid var(--lead); --tint-2: #f6f5f3; }
 .mast { border-bottom: 2px solid var(--lead); }
+html:has(.mast) { scroll-padding-top: 106px; }
+.scroll-pulse { position: absolute; inset: auto 0 -15px; height: 28px; overflow: clip; pointer-events: none; }
+.scroll-pulse > div { height: 100%; display: flex; align-items: center; transform: translateX(-100%); }
+.scroll-pulse > div::before { content: ''; flex: 1; background: var(--lime); height: 6px; border-block: 1.5px solid var(--lead); }
+.scroll-pulse svg { flex: none; }
+@supports (animation-timeline: scroll(root)) {
+  .scroll-pulse > div {
+    animation: pulse-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes pulse-progress { to { transform: translateX(0); } }
+@media (max-width: 680px) {
+  html:has(.mast) { scroll-padding-top: 86px; }
+  .scroll-pulse svg { width: 40px; height: 20px; }
+  .scroll-pulse > div::before { height: 4px; border-block-width: 1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-pulse { display: none; }
+}
+
+/* Нативный ползунок сохраняет управление мышью, клавиатурой и касаниями. */
+@media (forced-colors: none) {
+  html:has(.mast) { scrollbar-color: var(--print) var(--tint-2); }
+}
+@media (forced-colors: none) and (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    html:has(.mast) { scrollbar-color: auto; }
+    html:has(.mast)::-webkit-scrollbar { width: 14px; }
+    html:has(.mast)::-webkit-scrollbar-track { background: var(--tint-2); border-left: 1px solid var(--lead); }
+    html:has(.mast)::-webkit-scrollbar-thumb {
+      min-height: 46px;
+      border: 2px solid var(--tint-2);
+      border-left-width: 3px;
+      background: repeating-linear-gradient(-28deg, transparent 0 3px, var(--lime) 3px 5px) center / 100% 18px no-repeat var(--print);
+    }
+    html:has(.mast)::-webkit-scrollbar-thumb:hover { background-color: var(--lead); }
+    html:has(.mast)::-webkit-scrollbar-thumb:active { background-color: var(--print-dark); }
+  }
+}
 .mast__cta { background: var(--lead); }
 .mast__nav, .btn { font-weight: 650; }
 :is(.btn, .flyout, .flyout a, .chip, .pcard, .pcard__link, .pbig__card, .estimate, .leadf, .grant, .admission-banner, .gallery__img, .finder form, .search, .directions a, .directions img), .hero-tabs :is(a,button) { border-radius: 0; }
@@ -209,6 +249,27 @@ main { overflow-wrap: anywhere; }
 .sticker span { margin: 0 10px; }
 .grin { width: 21%; position: absolute; bottom: 18%; left: -10%; color: var(--lead); rotate: 17deg; animation: spin-in .8s .35s var(--ease) backwards; transition: rotate .6s var(--ease); }
 .collage:hover .grin { rotate: -16deg; }
+
+/* Второе движение накладывается на появление коллажа, пока видна обложка. */
+@supports (animation-timeline: scroll(root)) and (animation-composition: add) {
+  @media (prefers-reduced-motion: no-preference) {
+    .explosion, .cutout .flash, .grin, .sticker, .cover .cutout > span {
+      animation-name: spin-in, pulse-turn;
+      animation-timing-function: var(--ease), linear;
+      animation-delay: 0s, 0s;
+      animation-fill-mode: backwards, both;
+      animation-composition: replace, add;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0px 70vh;
+    }
+    .grin { animation-name: spin-in, pulse-roll; animation-delay: .35s, 0s; }
+    .sticker, .cover .cutout > span { animation-name: enter, pulse-lift; animation-delay: .5s, 0s; }
+    .cutout .flash, .cover .cutout > span { animation-range: normal, 0px 42vh; }
+  }
+}
+@keyframes pulse-turn { to { transform: rotate(42deg); } }
+@keyframes pulse-roll { to { transform: translateY(-32px) rotate(-85deg); } }
+@keyframes pulse-lift { to { transform: translateY(-28px) rotate(12deg); } }
 .ticker { background: var(--lime); display: flex; align-items: stretch; border-block: 2px solid; overflow: clip; }
 .ticker button { color: var(--lead); background: var(--lime); flex: none; width: 56px; border: 0; border-right: 2px solid; z-index: 1; font-size: 20px; font-weight: 800; }
 .track,.track div { display: flex; width: max-content; flex: none; }

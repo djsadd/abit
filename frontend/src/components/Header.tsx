@@ -24,6 +24,38 @@ export function Logo() {
   )
 }
 
+function ScrollPulse() {
+  const line = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (CSS.supports('animation-timeline: scroll(root)')) return
+    const update = () => {
+      const range = document.documentElement.scrollHeight - window.innerHeight
+      const progress = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0
+      line.current?.style.setProperty('transform', `translateX(${(progress - 1) * 100}%)`)
+    }
+    const observer = new ResizeObserver(update)
+    observer.observe(document.body)
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+  const beat = 'M0 14H9L14 9L19 20L26 3L33 25L39 11L43 14H55'
+  return (
+    <div className="scroll-pulse" aria-hidden="true">
+      <div ref={line}>
+        <svg width="56" height="28" viewBox="0 0 56 28" fill="none" strokeLinejoin="round">
+          <path d={beat} stroke="var(--lead)" strokeWidth="6" />
+          <path d={beat} stroke="var(--lime)" strokeWidth="3" />
+        </svg>
+      </div>
+    </div>
+  )
+}
+
 export default function Header() {
   const { t, i18n } = useTranslation()
   const { lang } = useLang()
@@ -96,6 +128,7 @@ export default function Header() {
           <a href={content.contacts.links.site} target="_blank" rel="noopener">{t('foot.official')} <Icon name="diagonal" /></a>
         </nav>}
       </div>
+      <ScrollPulse />
     </header>
   )
 }
