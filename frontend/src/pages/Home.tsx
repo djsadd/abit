@@ -73,8 +73,8 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Shortcuts />
       <ProgramFinder />
+      <Shortcuts />
       <section className="wrap">
         <div className="admission-banner">
           <div><h2>{t('adm2.title')}</h2><p>{t('guide.plan')}</p></div>

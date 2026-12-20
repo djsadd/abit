@@ -1,40 +1,47 @@
-import { useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import { useLang } from '../lib/hooks'
 import { useStore } from '../lib/store'
 import Icon from './Icon'
-
-const slides = [
-  ['welcome', 'guide.welcome', 'guide.intro', '/#programs', 'guide.choose', '/admission', 'steps.title'],
-  ['hero-stairs', 'g.title', 'guide.aid', '/grants', 'home.grantsMore', '/calculator', 'nav.calc'],
-  ['campus', 'guide.campus', 'guide.dorm', '/campus', 'campus.title', '/contacts', 'nav.contacts'],
-] as const
+import { evaluate } from '../lib/score'
 
 export default function Hero() {
+  const { content, score, setScore, altyn, hasScore } = useStore()
   const { t } = useTranslation()
-  const [index, setIndex] = useState(0)
-  const [photo, title, intro, primary, action, secondary, other] = slides[index]
-  const move = (by: number) => setIndex(i => (i + by + slides.length) % slides.length)
+  const { tr } = useLang()
+  const { rules, programs } = content
+  const { paid } = evaluate(score, altyn, programs.bachelor, rules)
+  const portion = score / rules.max_score
   return (
-    <section className={'welcome welcome--' + photo} aria-label={t('guide.campaign')}>
-      <img key={photo} className="welcome__image" src={`/photos/${photo}.webp`} alt="" fetchPriority="high" />
-      <div className="wrap welcome__in">
-        <div className="welcome__copy" aria-live="polite">
-          <span className="eyebrow">{t('guide.campaign')}</span>
-          <h1>{t(title)}</h1>
-          <p>{t(intro)}</p>
-          <div className="welcome__links">
-            <Link className="btn btn--wine btn--lg" to={primary}>{t(action)} <Icon name="arrow" /></Link>
-            <Link className="btn btn--line btn--lg" to={secondary}>{t(other)}</Link>
+    <section className="wrap space">
+      <div className="observatory">
+        <div className="trajectory">
+          <small className="signal">{t('guide.campaign')}</small>
+          <h1>{tr({ru:'Куда я пройду', kk:'Қайда түсемін', en:'Where can I study'})}
+            <span>{tr({ru:'с моим баллом?', kk:'осы балмен?', en:'with my score?'})}</span></h1>
+          <div className="control">
+            <label htmlFor="points">{t('hero.scoreLabel')} {!hasScore && <small> · {t('guide.sample')}</small>}</label>
+            <output htmlFor="points">{score} <small>/ {rules.max_score}</small></output>
+            <input id="points" type="range" min="0" max={rules.max_score} value={score}
+              onChange={event => setScore(+event.target.value)}
+              style={{ ['--fill' as string]: portion * 100 + '%' }} />
+          </div>
+          <div className="choices">
+            <Link className="btn btn--wine btn--lg" to={'/programs/bachelor' + (hasScore && paid ? '?mine=1' : '')}>
+              {paid && hasScore ? tr({ru:'Смотреть программы', kk:'Бағдарламаларды көру', en:'View matches'}) : t('guide.catalog')}
+              <Icon name="arrow" />
+            </Link>
+            <Link to="/calculator">{t('nav.calc')} <Icon name="diagonal" size={16} /></Link>
           </div>
         </div>
-        <div className="welcome__bottom">
-          <button aria-label={t('guide.prev')} onClick={() => move(-1)}><Icon name="arrow" /></button>
-          <button aria-label={t('guide.next')} onClick={() => move(1)}><Icon name="arrow" /></button>
-          <span className="position">0{index + 1}<span><i style={{ width: (index + 1) / slides.length * 100 + '%' }} /></span>
-            <span>0{slides.length}</span>
-          </span>
-          <span className="city"><Icon name="pin" size={18} />{t('guide.city')}</span>
+        <div className="system" style={{ ['--angle' as string]: (portion - .68) * 210 + 'deg' }}>
+          <div className="satellites" aria-hidden="true"><i/><i/></div>
+          <img src="/photos/orbit.webp" alt="" fetchPriority="high" />
+          <div className="count" aria-live="polite">
+            <strong key={paid}>{paid}</strong>
+            <span>{t('u.programs', { count: paid })}</span>
+          </div>
+          <span className="orbit-label">{tr({ru:'Платное обучение',kk:'Ақылы оқу',en:'Paid tuition'})}</span>
         </div>
       </div>
     </section>
