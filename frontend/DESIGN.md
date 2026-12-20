@@ -1,19 +1,20 @@
-# Поступление в TAU
+# TAU · Импульс
 
-Главная страница даёт два маршрута. Абитуриент может открыть поиск программ или сразу посмотреть порядок поступления. Калькулятор ЕНТ, условия финансирования и тест по интересам доступны рядом с обложкой.
+Ветка `design/pulse`. Локальный порт 5175. Для разработки запустите API по инструкции в README и `npm run dev` в frontend. Презентация доступна в [presentation.html](public/presentation.html) без подключения к сети.
 
-В каталоге бакалавриата режим сравнения сохраняет текущие фильтры. Порог гранта относится к 2025 году. Стоимость и даты взяты из данных проекта и требуют проверки перед публикацией новой приёмной кампании. Форма связи заказывает консультацию.
+Иллюстрация [обложки](public/photos/pulse.webp) создана встроенным imagegen и экспортирована в WebP. Это концептуальное изображение.
 
-## Визуальные материалы
+One sharply detailed photographic cutout on transparent background for a streetwear campaign. Black and white silver gelatin film, punchy bold hard contrast and fine grain. A single very cool 20 year old Kazakh male college student, textured black messy curtain haircut blowing in breeze, over-ear large retro silver headphones resting around his neck, smiling broadly, looking up to the LEFT with confident joy, wearing oversized off-white modern hoodie under unzipped black varsity jacket and wearing a dark backpack on his shoulder, hand gripping the strap. Captured from a dynamic low-angle, slightly wide lens. Magazine-worthy rebellious streetwear editorial from early 2000s. Head and shoulder and backpack fully inside frame, upper body cropping at the hip at bottom. 4:5 portrait. Absolutely no lettering, logos, shadows or color, no outline, clean cutout silhouette perfect alpha transparency around person.
 
-Бордовый акцент связывает основные действия с цветом университета. Тёмно-синий фон повышает контраст текста на фото. Вариант начертания TAU в шапке создан для концепции. Обложка иллюстративная. Фотографии в галерее взяты из проекта.
+## Внутренние разделы
 
-Обложка и иллюстрации созданы встроенным imagegen и сохранены в WebP. Ниже приведены исходные запросы.
+[Коллажи](public/photos/objects.webp) для разделов созданы встроенным imagegen. Файл содержит шесть иллюстраций в сетке 3 × 2. Позиция фона определяет видимую иллюстрацию.
 
-### [Обложка](public/photos/welcome.webp)
-
-Wide 2.6:1 panoramic landscape photograph, cinematic editorial photography for a contemporary Kazakhstan university admissions campaign. Sunny early autumn on a modern Astana campus. Two stylish Kazakh university students aged 20, walking and talking to each other on the FAR RIGHT HALF, framed from waist up. The main subject is a beautiful smiling Kazakh young woman with long dark windswept hair at 64% of image width, wearing a rich wine burgundy collegiate sweatshirt with white bold classic collegiate letters "TAU" on chest, holding notebooks against her chest, backpack strap. She smiles looking to the right at her male friend, a handsome young Kazakh man with textured dark hair at 86% of image width, wearing an unbuttoned light beige overshirt on white T-shirt and charcoal backpack, smiling back. Natural candid joy, premium lifestyle campaign, shallow depth of field, dreamy sunlit rim light on hair from upper right, clean rich colors, bright sky. Heads fully inside photo with generous headroom for extra wide crop, eyes 39% from top. Entire LEFT 50 percent is empty out of focus shadowed cool dark blue glass academic building facade and tree shade with distant campus walkway, seamless real setting across whole photo. No subjects on the left. No lettering other than TAU on sweatshirt, no added graphics or gradients, no captions, no watermark.
-
-### [Иллюстрации для карточек](public/photos/tools.webp)
-
-Transparent PNG sprite sheet for website: ultra wide landscape 3:1 canvas, with THREE separate 3D educational icons aligned evenly side by side in a single horizontal row. Invisible three equal square cells. Each object floats at exact center of its cell with generous empty transparent gaps between them. All isolated completely on transparent. Left cell at 16.7%: playful high quality realistic 3D slightly clockwise tilted lavender pocket calculator, chunky with darker violet sides, soft mint dark display, square ivory and purple keys, one tangerine orange key. Middle cell at 50%: elegant midnight blue 3D graduation mortarboard cap at dynamic angle with a rich golden yellow hanging tassel draped over right edge. Right cell at 83.3%: chunky mint turquoise classic round compass tilted slightly, thick teal case, white face with a vivid coral red and navy pointing needle and navy ticks, metallic hanging loop. Soft premium tactile matte plastic materials, subtle specular highlights and soft ambient occlusion, studio lighting, vibrant and crisp, 3/4 perspective, fun sophisticated contemporary product renders, no extra props, no floor, no outlines, no captions, no typography. Objects must be fully visible not cropped, separate, same optical size.
+A transparent background sprite sheet of six isolated individual black-and-white photographic objects for a university streetwear website collage. Landscape 3:2 canvas, exactly 3 columns by 2 rows in invisible square cells. Center each object entirely inside its cell, with 10% transparent padding on all four sides so items do not touch. Each object is a dramatic grungy cutout photograph in pure black and white with crisp, grainy editorial Xerox halftone texture. No outlines or borders. Match scale, strong shadows ON the objects, no floor, no background, no cast shadows, no decorations or extra objects.
+TOP LEFT at 16.7%,25%: open textbook floating at an angle, pages flipping upward like wings, black hardcover, pages slightly curling, seen from the side.
+TOP CENTER at 50%,25%: chunky vintage retro pocket calculator with black buttons, tilted clockwise dynamically.
+TOP RIGHT at 83.3%,25%: stack of messy application papers and a manila file folder held together with one giant black binder clip, tilted counterclockwise.
+BOTTOM LEFT at 16.7%,75%: a graduation mortarboard cap and tassel floating at a dynamic angle, white highlights.
+BOTTOM CENTER at 50%,75%: stylish black low-top vintage canvas sneaker with white laces, white rubber sole, tilted diagonally with the toe pointing down-left.
+BOTTOM RIGHT at 83.3%,75%: black vintage telephone handset at a diagonal, curly cord hanging loosely.
+Absolutely no color. Transparent background. No typography, logos, branding or labels. Independent cutouts, not touching, no lines between cells.

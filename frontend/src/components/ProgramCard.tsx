@@ -5,6 +5,16 @@ import type { Level, Program } from '../types'
 import { useLang } from '../lib/hooks'
 import { programUrl, useStore } from '../lib/store'
 import { fmtMoney, programStatus } from '../lib/score'
+import Icon from './Icon'
+
+export function Bookmark({ p, level }: { p: Program; level: Level }) {
+  const { tr } = useLang()
+  const { saved, toggleSaved } = useStore()
+  const url = programUrl(level, p)
+  const label = tr({ ru: 'В избранное', kk: 'Таңдаулыларға', en: 'Save program' })
+  return <button className="bookmark" type="button" title={label} aria-label={label + ' · ' + tr(p.name)}
+    aria-pressed={saved.includes(url)} onClick={() => toggleSaved(url)}><Icon name="save" /></button>
+}
 
 export function StatusBadge({ p }: { p: Program }) {
   const { t } = useTranslation()
@@ -37,8 +47,9 @@ export default function ProgramCard({ p, level, i = 0, preview = false }: { p: P
             : <span className="pcard__price pcard__price--ask">{t('p.priceAsk')}</span>}
           {isB && (hasScore || preview ? <StatusBadge p={p} /> : <span className="badge badge--paid">{t('guide.min', { n: p.paid })}</span>)}
         </span>
-        <span className="pcard__arrow" aria-hidden="true" />
+        <span className="pcard__arrow"><Icon name="diagonal" size={22} /></span>
       </Link>
+      <Bookmark p={p} level={level} />
     </motion.li>
   )
 }

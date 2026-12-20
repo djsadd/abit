@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useLang } from '../lib/hooks'
 import { useStore } from '../lib/store'
-import { Logo, NAV } from './Header'
+import { NAV } from './Header'
 
 export default function Footer() {
   const { t } = useTranslation()
@@ -12,7 +12,9 @@ export default function Footer() {
     <footer className="foot">
       <div className="wrap foot__grid">
         <div className="foot__brand">
-          <Link className="brand" to="/"><Logo /><span className="brand__name">Turan-Astana<small>University</small></span></Link>
+          <Link className="brand" to="/">
+            <img src="/tau-white.png" width="1508" height="898" loading="lazy" alt="TAU — Turan-Astana University" />
+          </Link>
           <p className="foot__slogan">{t('home.slogan')}</p>
         </div>
         <nav className="foot__nav">

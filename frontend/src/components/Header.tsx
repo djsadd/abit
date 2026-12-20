@@ -16,18 +16,59 @@ export const NAV = [
   ['/quiz', 'guide.quiz'],
 ] as const
 
-export function Logo() {
+function ScrollPulse() {
+  const line = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (CSS.supports('animation-timeline: scroll(root)')) return
+    const update = () => {
+      const range = document.documentElement.scrollHeight - window.innerHeight
+      const progress = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0
+      line.current?.style.setProperty('transform', `translateX(${(progress - 1) * 100}%)`)
+    }
+    const observer = new ResizeObserver(update)
+    observer.observe(document.body)
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+  const beat = 'M0 14H9L14 9L19 20L26 3L33 25L39 11L43 14H55'
   return (
-    <svg className="wordmark" viewBox="0 0 104 38" fill="currentColor" aria-label="TAU" role="img">
-      <path d="M0 1H34V9H22V37H12V9H0ZM26 37 43 1H53L70 37H59L48 12 37 37ZM68 1H78V21Q78 29 86 29T94 21V1H104V22Q104 38 86 38T68 22Z" />
-    </svg>
+    <div className="scroll-pulse" aria-hidden="true">
+      <div ref={line}>
+        <svg width="56" height="28" viewBox="0 0 56 28" fill="none" strokeLinejoin="round">
+          <path d={beat} stroke="var(--lead)" strokeWidth="6" />
+          <path d={beat} stroke="var(--lime)" strokeWidth="3" />
+        </svg>
+      </div>
+    </div>
   )
 }
 
 export default function Header() {
+  const { t } = useTranslation()
+  const { content } = useStore()
+  return (
+    <>
+      <div className="university-bar">
+        <div className="wrap">
+          <a href={content.contacts.links.site} target="_blank" rel="noopener">
+            {t('nav.official')}
+            <span>tau-edu.kz <Icon name="diagonal" size={16} /></span>
+          </a>
+        </div>
+      </div>
+      <MainNav />
+    </>
+  )
+}
+
+function MainNav() {
   const { t, i18n } = useTranslation()
   const { lang } = useLang()
-  const { content } = useStore()
   const location = useLocation()
   const [menu, setMenu] = useState('')
   const header = useRef<HTMLElement>(null)
@@ -63,7 +104,8 @@ export default function Header() {
     <header className="mast" ref={header}>
       <div className="wrap mast__in">
         <Link className="brand" to="/">
-          <Logo /><span className="brand__name">Turan-Astana<small>University</small></span>
+          <img className="wordmark" src="/tau-burgundy.png" alt="TAU" />
+          <span className="brand__name">Turan-Astana<small>University</small></span>
         </Link>
         <nav className="mast__nav" aria-label={t('nav.menu')}>
           {NAV.slice(0, 5).map(([to, key], i) => groups[i] ? (
@@ -93,9 +135,9 @@ export default function Header() {
         {menu === 'mobile' && <nav className="flyout mobile-nav" aria-label={t('nav.menu')}>
           {NAV.map(([url, key]) => <Link to={url} key={url}>{t(key)} <Icon name="arrow" size={18} /></Link>)}
           <Link to="/contacts#apply">{t('hero.consult')} <Icon name="diagonal" /></Link>
-          <a href={content.contacts.links.site} target="_blank" rel="noopener">{t('foot.official')} <Icon name="diagonal" /></a>
         </nav>}
       </div>
+      <ScrollPulse />
     </header>
   )
 }

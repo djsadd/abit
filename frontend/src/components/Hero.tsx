@@ -1,43 +1,57 @@
 import { useState } from 'react'
+import { useReducedMotion } from 'motion/react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import { useLang } from '../lib/hooks'
 import { useStore } from '../lib/store'
 import Icon from './Icon'
 
-const slides = [
-  ['welcome', 'guide.welcome', 'guide.intro', '/#programs', 'guide.choose', '/admission', 'steps.title'],
-  ['hero-stairs', 'g.title', 'guide.aid', '/grants', 'home.grantsMore', '/calculator', 'nav.calc'],
-  ['campus', 'guide.campus', 'guide.dorm', '/campus', 'campus.title', '/contacts', 'nav.contacts'],
-] as const
-
 export default function Hero() {
   const { t } = useTranslation()
-  const [index, setIndex] = useState(0)
-  const [photo, title, intro, primary, action, secondary, other] = slides[index]
-  const move = (by: number) => setIndex(i => (i + by + slides.length) % slides.length)
+  const { lang, tr } = useLang()
+  const { content } = useStore()
+  const reduced = useReducedMotion()
+  const [paused, setPaused] = useState(false)
+  const fields = [...new Set(content.programs.bachelor.map(p => p.field))]
+  const title = tr({ru:'Твой старт', kk:'Жаңа қадам', en:'Your start'})
   return (
-    <section className={'welcome welcome--' + photo} aria-label={t('guide.campaign')}>
-      <img key={photo} className="welcome__image" src={`/photos/${photo}.webp`} alt="" fetchPriority="high" />
-      <div className="wrap welcome__in">
-        <div className="welcome__copy" aria-live="polite">
-          <span className="eyebrow">{t('guide.campaign')}</span>
-          <h1>{t(title)}</h1>
-          <p>{t(intro)}</p>
-          <div className="welcome__links">
-            <Link className="btn btn--wine btn--lg" to={primary}>{t(action)} <Icon name="arrow" /></Link>
-            <Link className="btn btn--line btn--lg" to={secondary}>{t(other)}</Link>
+    <>
+      <section className="poster">
+        <div className="wrap poster-grid">
+          <div className="manifesto">
+            <div className="ticket">{t('guide.campaign')}</div>
+            <h1>{title}<br /><span>{lang === 'ru' ? 'в TAU' : lang === 'kk' ? 'TAU-да' : 'at TAU'}</span></h1>
+            <p>{tr({ru:'Что тебе ближе — дизайн, технологии или бизнес? Ответь на пять вопросов и найди своё направление.', kk:'Дизайн, технология әлде бизнес пе? Бес сұраққа жауап беріп, өз бағытыңды тап.', en:'Design, tech or business? Answer five questions to find a field that fits you.'})}</p>
+            <div className="moves">
+              <Link to="/quiz" className="btn btn--lg">{t('quiz.start')} <Icon name="diagonal" /></Link>
+              <Link to="/#programs" className="btn btn--lg">{t('guide.catalog')} <Icon name="arrow" /></Link>
+            </div>
+          </div>
+          <div className="collage" aria-hidden="true">
+            <div className="explosion" />
+            <img src="/photos/pulse.webp" alt="" fetchPriority="high" />
+            <svg className="ink" viewBox="0 0 180 135" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+              <path pathLength="1" d="M166 113 Q125 3 65 41 C17 75 124 107 104 45 Q91 5 13 33 M44 9 10 34 47 45"/>
+            </svg>
+            <span className="sticker">ASTANA<span>✳</span>KZ</span>
+            <svg className="grin" viewBox="0 0 100 100" stroke="currentColor" strokeWidth="5">
+              <circle cx="50" cy="50" r="46" fill="var(--lime)"/>
+              <path d="M38 24v21m23-21v21M22 55q29 48 56 0" fill="none"/>
+            </svg>
           </div>
         </div>
-        <div className="welcome__bottom">
-          <button aria-label={t('guide.prev')} onClick={() => move(-1)}><Icon name="arrow" /></button>
-          <button aria-label={t('guide.next')} onClick={() => move(1)}><Icon name="arrow" /></button>
-          <span className="position">0{index + 1}<span><i style={{ width: (index + 1) / slides.length * 100 + '%' }} /></span>
-            <span>0{slides.length}</span>
-          </span>
-          <span className="city"><Icon name="pin" size={18} />{t('guide.city')}</span>
+      </section>
+      <section className={'ticker' + (paused ? ' stopped' : '')} aria-label={t('prog.title')}>
+        {!reduced && <button aria-pressed={paused} aria-label={tr({ru:'Пауза',kk:'Кідірту',en:'Pause'})} onClick={() => setPaused(!paused)}>
+          {paused ? '▶' : 'Ⅱ'}
+        </button>}
+        <div className="track">
+          {[0,1].map(copy => <div key={copy} aria-hidden={copy === 1}>
+            {fields.map(f => <Link tabIndex={copy ? -1 : 0} key={f} to={'/programs/bachelor?field=' + f}>{tr(content.fields[f].name)}</Link>)}
+          </div>)}
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }
 
@@ -52,12 +66,12 @@ export function Shortcuts() {
   const { content } = useStore()
   return (
     <div className="wrap shortcuts">
-      {tools.map(([url, title, caption]) => (
+      {tools.map(([url, title, caption], i) => (
         <Link key={url} to={url} className="shortcut">
+          <strong>[ 0{i + 1} ]</strong>
           <h2>{t(title)}</h2>
           <p>{t(caption, { n: content.quiz.length })}</p>
-          <span className="shortcut__arrow"><Icon name="arrow" size={19} /></span>
-          <span className="shortcut__art" aria-hidden="true" />
+          <span className="shortcut__arrow"><Icon name="diagonal" size={32} /></span>
         </Link>
       ))}
     </div>

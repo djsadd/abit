@@ -1,4 +1,7 @@
 const shapes = {
+  save: 'M6 3h12v18l-6-4-6 4z',
+  table: 'M3 4h18v16H3zM3 10h18M3 15h18M10 4v16',
+  cards: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   arrow: 'M4 12h16m-7-7 7 7-7 7',
   diagonal: 'M5 19 19 5M6 5h13v13',
   down: 'm6 9 6 6 6-6',

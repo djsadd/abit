@@ -9,10 +9,11 @@ export default function Contacts({ prefill }: { prefill?: LeadPrefill | null }) 
   const { tr } = useLang()
   const c = useStore().content.contacts
   return (
-    <section className="sec sec--wine">
+    <section className="sec contact-page">
       <div className="wrap contacts">
         <div>
-                    <Reveal delay={0.05}><p className="lead">{t('c.lead')}</p></Reveal>
+          <a className="call" href={'tel:' + c.groups[0].phones[0].replace(/\s/g, '')}>{c.groups[0].phones[0]} ↗</a>
+          <Reveal delay={0.05}><p className="lead">{t('c.lead')}</p></Reveal>
           <Reveal delay={0.1}>
             <p className="addr">{tr(c.address)}</p>
             <p className="hours">{tr(c.hours)}</p>
@@ -27,7 +28,7 @@ export default function Contacts({ prefill }: { prefill?: LeadPrefill | null }) 
               {c.groups.map((g, i) => (
                 <div key={i}>
                   <dt>{tr(g.title)}</dt>
-                  {g.phones.map(ph => <dd key={ph}><a href={'tel:' + ph.replace(/\s|\(.*\)/g, '')}>{ph}</a></dd>)}
+                  {g.phones.slice(i === 0 ? 1 : 0).map(ph => <dd key={ph}><a href={'tel:' + ph.replace(/\s|\(.*\)/g, '')}>{ph}</a></dd>)}
                   {i === 0 && <dd><a href={'mailto:' + c.email}>{c.email}</a></dd>}
                 </div>
               ))}

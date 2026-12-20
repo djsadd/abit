@@ -5,6 +5,7 @@ import { MotionConfig } from 'motion/react'
 import './i18n'
 import './styles.css'
 import './admissions.css'
+import './inside.css'
 import App from './App'
 
 const Admin = lazy(() => import('./components/Admin'))

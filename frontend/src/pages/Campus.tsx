@@ -1,8 +1,10 @@
+import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useStore } from '../lib/store'
 import PageHero from '../components/PageHero'
 import Dorms from '../components/Dorms'
 import Gallery from '../components/Gallery'
+import CampusTour from '../components/CampusTour'
 import Why from '../components/Why'
 import { Reveal } from '../components/ui'
 
@@ -11,8 +13,12 @@ export default function Campus() {
   const { content } = useStore()
   return (
     <>
-      <PageHero photo="campus" title={t('campus.title')} slogan={t('campus.slogan')} crumbs={[['/campus', t('nav.campus')]]} />
-      <Dorms dorms={content.dorms} bare />
+      <PageHero art="shoe" photo="campus" title={t('campus.title')} crumbs={[['/campus', t('nav.campus')]]}>
+        <CampusTour />
+        <Link className="btn btn--line" to="#dorm">{t('nav.dorm')}</Link>
+        <Link className="btn btn--line" to="#life">{t('guide.campus')}</Link>
+      </PageHero>
+      <Dorms dorms={content.dorms} />
       <section className="sec sec--paper2 sec--flush">
         <div className="wrap">
           <Gallery shots={[
@@ -22,7 +28,7 @@ export default function Campus() {
           ]} />
         </div>
       </section>
-      <section className="sec">
+      <section className="sec" id="life">
         <div className="wrap">
           <Reveal><h2 className="sloganh">{t('home.lifeH')}</h2></Reveal>
           <Gallery shots={[

@@ -3,6 +3,8 @@ import type { Content, Level, Program } from '../types'
 import { useLocalStorage } from './hooks'
 
 interface Store {
+  saved: string[]
+  toggleSaved: (url: string) => void
   content: Content
   score: number
   hasScore: boolean
@@ -18,7 +20,9 @@ export function StoreProvider({ content, children }: { content: Content; childre
   const hasScore = savedScore !== null
   const score = savedScore ?? 95
   const [altyn, setAltyn] = useLocalStorage('altyn', false)
-  return <Ctx.Provider value={{ content, score, hasScore, setScore, altyn, setAltyn }}>{children}</Ctx.Provider>
+  const [saved, setSaved] = useLocalStorage<string[]>('savedPrograms', [])
+  const toggleSaved = (url: string) => setSaved(prev => prev.includes(url) ? prev.filter(x => x !== url) : [...prev, url])
+  return <Ctx.Provider value={{ saved, toggleSaved, content, score, hasScore, setScore, altyn, setAltyn }}>{children}</Ctx.Provider>
 }
 
 export function useStore() {

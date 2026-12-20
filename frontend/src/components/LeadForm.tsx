@@ -44,7 +44,7 @@ export default function LeadForm({ initial, prefill }: Props) {
     setLevel(prefill.level)
     setProgram(prefill.program)
     setState({ kind: 'idle' })
-    document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    document.getElementById('apply')?.scrollIntoView({ block: 'center' })
     const id = setTimeout(() => document.getElementById('lead-name')?.focus({ preventScroll: true }), 600)
     return () => clearTimeout(id)
   }, [prefill])

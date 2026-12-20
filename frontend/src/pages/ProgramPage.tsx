@@ -1,5 +1,4 @@
 import { Link, useParams } from 'react-router'
-import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import type { Level } from '../types'
 import { useLang } from '../lib/hooks'
@@ -7,7 +6,7 @@ import { findProgram, useStore } from '../lib/store'
 import { FIELD_PHOTO } from '../lib/photos'
 import { fmtMoney, programStatus } from '../lib/score'
 import PageHero from '../components/PageHero'
-import ProgramCard, { StatusBadge } from '../components/ProgramCard'
+import ProgramCard, { Bookmark, StatusBadge } from '../components/ProgramCard'
 import LeadForm from '../components/LeadForm'
 import { AnimatedNumber, Reveal } from '../components/ui'
 import NotFound from './NotFound'
@@ -34,26 +33,27 @@ export default function ProgramPage() {
 
   return (
     <>
-      <PageHero photo={FIELD_PHOTO[p.field]} title={tr(p.name)} slogan={tr(field.name)}
+      <PageHero art="program" photo={FIELD_PHOTO[p.field]} title={tr(p.name)} slogan={tr(field.name)}
         crumbs={[[`/programs/${level}`, t('tab.' + level)], [`/program/${level}/${p.slug}`, p.code ?? tr(p.name)]]}>
         <Link className="btn btn--gold btn--lg" to="#apply">{t('nav.apply')}</Link>
+        <Bookmark p={p} level={level} />
       </PageHero>
 
       <section className="sec sec--tight">
         <div className="wrap">
           <ul className="factrow">
             {facts.map(([k, v], i) => (
-              <motion.li key={k} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.06 }}>
+              <li key={k} style={{ animationDelay: i * 60 + 'ms' }}>
                 <span>{k}</span><b>{v}</b>
-              </motion.li>
+              </li>
             ))}
           </ul>
 
           {isB && p.price != null ? (
             <div className="pbig">
               <Reveal className="pbig__card pbig__card--wine">
-                <span>{t('p.year')}</span>
-                <b>{fmtMoney(p.price)}</b>
+                <span>{t('guide.fees')}</span>
+                <b>{fmtMoney(p.price)} ₸</b>
                 <small>{t('pp.total', { sum: fmtMoney(p.price * 4) })}</small>
               </Reveal>
               <Reveal delay={0.06} className="pbig__card">
@@ -75,11 +75,12 @@ export default function ProgramPage() {
             <Reveal className="pask">{t('p.ask')}</Reveal>
           )}
 
-          <Reveal className="pgrants">
+          {isB && <p className="pnote">{t('p.priceNote')} {t('res.note')}</p>}
+          {isB && <Reveal className="pgrants">
             <b>{t('pp.grantsH')}</b>
             <span>{t('pp.grantsP')}</span>
             <Link className="more" to="/grants">{t('home.grantsMore')}</Link>
-          </Reveal>
+          </Reveal>}
         </div>
       </section>
 
