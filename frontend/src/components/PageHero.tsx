@@ -4,34 +4,38 @@ import { useTranslation } from 'react-i18next'
 import { Photo, type PhotoName } from '../lib/photos'
 
 interface Props {
-  photo: PhotoName
+  art: 'book' | 'cap' | 'folder' | 'shoe' | 'phone' | 'calculator' | 'program'
+  photo?: PhotoName
   title: string
   slogan?: string
-  crumbs?: [string, string][]
+  crumbs: [string, string][]
   children?: ReactNode
-  tall?: boolean
 }
 
-export default function PageHero({ photo, title, slogan, crumbs, children }: Props) {
+export default function PageHero({ art, photo, title, slogan, crumbs, children }: Props) {
   const { t } = useTranslation()
   return (
-    <section className="phero">
-      <div className="wrap">
-        {crumbs && (
-          <nav className="crumbs" aria-label="breadcrumbs">
+    <section className={'cover cover--' + art}>
+      <div className="wrap cover-grid">
+        <div className="cover-copy">
+          <nav className="trail" aria-label={t('nav.menu')}>
             <Link to="/">{t('nav.home')}</Link>
-            {crumbs.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}
+            {crumbs.map(([to, label], i) => i === crumbs.length - 1
+              ? <span aria-current="page" key={to}>{label}</span>
+              : <Link key={to} to={to}>{label}</Link>)}
           </nav>
-        )}
-        <div className="phero__in">
-          <div className="phero__text">
-            <h1>{title}</h1>
-            {slogan && <p className="phero__slogan">{slogan}</p>}
-            {children && <div className="phero__extra">{children}</div>}
-          </div>
-          <figure className="phero__photo" aria-hidden="true">
-            <Photo name={photo} fetchPriority="high" loading="eager" sizes="(max-width: 760px) 40vw, 280px" />
-          </figure>
+          <h1>{title}</h1>
+          {slogan && <p>{slogan}</p>}
+          {children && <div className="cover-actions">{children}</div>}
+        </div>
+        <div className="cutout" aria-hidden="true">
+          <div className="flash" />
+          {photo && <Photo name={photo} sizes="350px" loading="eager" />}
+          {art !== 'program' && <div className="object" />}
+          <svg viewBox="0 0 94 84" stroke="currentColor" strokeWidth="6" fill="none" strokeLinecap="round">
+            <path pathLength="1" d="M5 47 30 70 M39 9 52 50 M83 5 75 44" />
+          </svg>
+          <span>TAU ✳ 27</span>
         </div>
       </div>
     </section>

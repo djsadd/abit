@@ -1,7 +1,6 @@
 import confetti from 'canvas-confetti'
 
-// Цвета бланка: печать, графит, маркер, штамп.
-const COLORS = ['#8A1538', '#2E2F33', '#FFE45C', '#2347A6', '#F7F7F4']
+const COLORS = ['#7C0028', '#171318', '#D4FF39', '#FFFFFF']
 
 export function burst(origin?: { x: number; y: number }) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return

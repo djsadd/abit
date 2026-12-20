@@ -11,7 +11,7 @@ export default function ContactsPage() {
   const prefill = useMemo<LeadPrefill | null>(() => (state?.program ? { level: state.level ?? 'bachelor', program: state.program, nonce: Date.now() } : null), [state])
   return (
     <>
-      <PageHero photo="roundtable" title={t('c.title')} slogan={t('c.slogan')} crumbs={[['/contacts', t('nav.contacts')]]} />
+      <PageHero art="phone" title={t('c.title')} crumbs={[['/contacts', t('nav.contacts')]]} />
       <Contacts prefill={prefill} />
     </>
   )

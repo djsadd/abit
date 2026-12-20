@@ -6,14 +6,14 @@ import { matchesProgram } from '../lib/search'
 import { useLang } from '../lib/hooks'
 import { fmtMoney } from '../lib/score'
 import { programUrl, useStore } from '../lib/store'
-import { LEVEL_PHOTO } from '../lib/photos'
+import Icon from '../components/Icon'
 import PageHero from '../components/PageHero'
 import ProgramCard from '../components/ProgramCard'
 
 export default function Catalog() {
   const { t } = useTranslation()
   const { tr } = useLang()
-  const { content, score, hasScore } = useStore()
+  const { content, score, hasScore, saved } = useStore()
   const { level: lv } = useParams()
   const [params, setParams] = useSearchParams()
   if (!LEVELS.includes(lv as Level)) return <Navigate to="/programs/bachelor" replace />
@@ -24,6 +24,8 @@ export default function Catalog() {
   const field = fields.includes(params.get('field') ?? '') ? params.get('field')! : 'all'
   const q = params.get('q') ?? ''
   const compare = isB && params.get('view') === 'table'
+  const onlySaved = params.get('saved') === '1'
+  const savedCount = list.filter(p => saved.includes(programUrl(level, p))).length
   const mine = isB && hasScore && params.get('mine') === '1'
 
   const set = (k: string, v: string | null) => {
@@ -35,11 +37,12 @@ export default function Catalog() {
   const items = list.filter(p =>
     (field === 'all' || p.field === field) &&
     matchesProgram(p, content.fields, q) &&
+    (!onlySaved || saved.includes(programUrl(level, p))) &&
     (!mine || (p.paid != null && score >= p.paid)))
 
   return (
     <>
-      <PageHero photo={LEVEL_PHOTO[level]} title={t('tab.' + level)} slogan={t('cat.slogan.' + level)} crumbs={[[`/programs/${level}`, t('nav.programs')]]}>
+      <PageHero art="book" title={t('prog.title')} crumbs={[[`/programs/${level}`, t('nav.programs')]]}>
         <div className="hero-tabs">
           {LEVELS.map(l => (
             <Link key={l} to={`/programs/${l}`} aria-current={l === level ? 'page' : undefined}>
@@ -49,22 +52,34 @@ export default function Catalog() {
         </div>
       </PageHero>
 
-      <section className="sec sec--tight">
+      <section className="sec catalog">
         <div className="wrap">
           <div className="filters">
             {fields.length > 2 && (
-              <div className="chips">
-                {fields.map(f => (
-                  <button key={f} type="button" className="chip" aria-pressed={f === field}
-                    style={{ ['--c' as string]: f === 'all' ? 'transparent' : content.fields[f].color }} onClick={() => set('field', f === 'all' ? null : f)}>
-                    {f === 'all' ? t('field.all') : tr(content.fields[f].name)}
-                  </button>
-                ))}
-              </div>
+              <>
+                <select className="field-select" value={field} aria-label={tr({ru:'Направление',kk:'Бағыт',en:'Field'})}
+                  onChange={e => set('field', e.target.value === 'all' ? null : e.target.value)}>
+                  {fields.map(f => <option key={f} value={f}>{f === 'all' ? t('field.all') : tr(content.fields[f].name)}</option>)}
+                </select>
+                <div className="chips">
+                  {fields.map(f => (
+                    <button key={f} type="button" className="chip" aria-pressed={f === field}
+                      style={{ ['--c' as string]: f === 'all' ? 'transparent' : content.fields[f].color }} onClick={() => set('field', f === 'all' ? null : f)}>
+                      {f === 'all' ? t('field.all') : tr(content.fields[f].name)}
+                    </button>
+                  ))}
+                </div>
+              </>
             )}
             <div className="filters__row">
-              <input type="search" className="search" placeholder={t('p.search')} value={q} onChange={e => set('q', e.target.value || null)} aria-label={t('p.search')} />
-              {isB && !hasScore && <Link className="inline-link" to="/calculator">{t('nav.calc')}</Link>}
+              <label className="catalog-search">
+                <Icon name="search" size={22} />
+                <input type="search" placeholder={t('guide.search')} value={q} onChange={e => set('q', e.target.value || null)} aria-label={t('p.search')} />
+              </label>
+              <button className="saved-filter" aria-pressed={onlySaved} onClick={() => set('saved', onlySaved ? null : '1')}>
+                <Icon name="save" />{tr({ru:'Избранное',kk:'Таңдаулылар',en:'Saved'})} · {savedCount}
+              </button>
+              {isB && !hasScore && <Link className="inline-link" to="/calculator">{t('nav.calc')} <Icon name="diagonal" size={16} /></Link>}
               {isB && hasScore && (
                 <label className="toggle toggle--light">
                   <input type="checkbox" checked={mine} onChange={e => set('mine', e.target.checked ? '1' : null)} />
@@ -76,9 +91,14 @@ export default function Catalog() {
           </div>
 
           <div className="catalog-bar">
-            <p className="found" aria-live="polite">{t('p.found', { n: items.length })}</p>
+            <div className="catalog-count">
+              <p className="found" aria-live="polite">{t('p.found', { n: items.length })}</p>
+              {(q || field !== 'all' || onlySaved || mine) && <button onClick={() => setParams(compare ? {view:'table'} : {}, {replace:true})}>
+                {tr({ru:'Сбросить фильтры',kk:'Сүзгілерді тазалау',en:'Clear filters'})} <Icon name="close" size={15} />
+              </button>}
+            </div>
             {isB && <button className="btn btn--ghost" onClick={() => set('view', compare ? null : 'table')}>
-              {t(compare ? 'guide.cards' : 'guide.compare')}
+              <Icon name={compare ? 'cards' : 'table'} /> {t(compare ? 'guide.cards' : 'guide.compare')}
             </button>}
           </div>
           {compare ? (
@@ -105,7 +125,7 @@ export default function Catalog() {
               </AnimatePresence>
             </motion.ul>
           )}
-          {items.length === 0 && <p className="empty">{t('p.empty')}</p>}
+          {items.length === 0 && <p className="empty">{onlySaved && !savedCount ? tr({ru:'В этом разделе нет избранного. Отметь программы значком закладки.',kk:'Бұл бөлімде сақталған бағдарлама жоқ. Бетбелгі арқылы бағдарламаларды таңда.',en:'Nothing saved at this level. Use the bookmark on a program to save it.'}) : t('p.empty')}</p>}
           <p className="pnote">{isB ? t('p.priceNote') + ' ' + t('p.creative') : t('p.ask')}</p>
         </div>
       </section>

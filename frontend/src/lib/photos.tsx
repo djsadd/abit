@@ -15,8 +15,6 @@ export const FIELD_PHOTO: Record<string, PhotoName> = {
   education: 'psychology',
 }
 
-export const LEVEL_PHOTO = { bachelor: 'hero-stairs', master: 'students', phd: 'awards', mba: 'roundtable' } as const
-
 export const photoUrl = (name: PhotoName, small = false) => `/photos/${name}${small ? '-sm' : ''}.webp`
 
 export function Photo({ name, sizes = '100vw', alt = '', ...rest }: { name: PhotoName; sizes?: string } & ImgHTMLAttributes<HTMLImageElement>) {

@@ -16,9 +16,12 @@ export default function GrantsPage() {
   const max = prices[prices.length - 1]
   return (
     <>
-      <PageHero photo="awards" title={t('g.title')} slogan={t('g.slogan')} crumbs={[['/grants', t('nav.grants')]]} />
+      <PageHero art="cap" title={t('g.title')} crumbs={[['/grants', t('nav.grants')]]}>
+        <Link className="btn btn--gold" to="/calculator">{t('nav.calc')}</Link>
+        <Link className="btn btn--line" to="#fees">{t('price.h')}</Link>
+      </PageHero>
       <Grants grants={content.grants} bare />
-      <section className="sec">
+      <section className="sec" id="fees">
         <div className="wrap">
           <Reveal><h2 className="sloganh">{t('price.h')}</h2></Reveal>
           <ul className="prices">
