@@ -1,4 +1,8 @@
 const shapes = {
+  screen: 'M3 3h18v13H3zM12 16v5m-5 0h10',
+  clock: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2',
+  calendar: 'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2',
+  book: 'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4Q16 3 12 6v15',
   save: 'M6 3h12v18l-6-4-6 4z',
   table: 'M3 4h18v16H3zM3 10h18M3 15h18M10 4v16',
   cards: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',

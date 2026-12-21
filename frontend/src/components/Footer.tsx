@@ -34,7 +34,6 @@ export default function Footer() {
       </div>
       <div className="wrap foot__note">
         <p>{t('foot')}</p>
-        <a href={c.links.site} target="_blank" rel="noopener">{t('foot.official')}: tau-edu.kz</a>
       </div>
     </footer>
   )

@@ -27,12 +27,11 @@ i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false },
 })
 
-i18n.on('languageChanged', lng => {
+function syncLanguage(lng: string) {
   document.documentElement.lang = lng
-  document.title = i18n.t('meta.title')
   try { localStorage.setItem('tau.lang', lng) } catch { /* ignore */ }
-})
-document.documentElement.lang = i18n.language
-document.title = i18n.t('meta.title')
+}
+i18n.on('languageChanged', syncLanguage)
+syncLanguage(i18n.language)
 
 export default i18n

@@ -24,6 +24,7 @@ export interface Rules {
 export interface TextItem { title: I18n; text: I18n }
 
 export interface Content {
+  new_year: boolean
   fields: Record<string, { color: string; name: I18n }>
   programs: Record<Level, Program[]>
   rules: Rules

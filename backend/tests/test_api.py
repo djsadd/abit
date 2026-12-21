@@ -25,6 +25,26 @@ def test_health(client):
     assert client.get("/api/health").json() == {"status": "ok"}
 
 
+def test_holiday_requires_admin_and_boolean(client):
+    body = {"new_year": False}
+    assert client.patch("/api/holiday", json=body).status_code == 401
+    assert client.patch("/api/holiday", json=body, headers={"X-Admin-Token": "wrong"}).status_code == 401
+    assert client.patch("/api/holiday", json={"new_year": "false"}, headers={"X-Admin-Token": TOKEN}).status_code == 422
+    assert client.get("/api/holiday").json() == {"new_year": True}
+
+
+def test_holiday_survives_restart(tmp_path):
+    settings = Settings(db_path=str(tmp_path / "test.db"), admin_token=TOKEN)
+    headers = {"X-Admin-Token": TOKEN}
+    for enabled in (False, True):
+        body = {"new_year": enabled}
+        client = TestClient(create_app(settings))
+        assert client.patch("/api/holiday", json=body, headers=headers).json() == body
+        restarted = TestClient(create_app(settings))
+        assert restarted.get("/api/holiday").json() == body
+        assert restarted.get("/api/content").json()["new_year"] is enabled
+
+
 def test_content_has_all_sections_in_three_languages(client):
     data = client.get("/api/content").json()
     for key in ("fields", "programs", "rules", "facts", "steps", "grants", "docs", "dorms", "why", "contacts", "quiz"):

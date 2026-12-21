@@ -6,6 +6,45 @@ import type { Lead, LeadStatus } from '../types'
 
 const STATUSES: LeadStatus[] = ['new', 'in_progress', 'done']
 
+function HolidaySwitch({ token }: { token: string }) {
+  const { t } = useTranslation()
+  const [enabled, setEnabled] = useState<boolean>()
+  const [saving, setSaving] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    api.holiday().then(data => setEnabled(data.new_year)).catch(() => setFailed(true))
+  }, [])
+
+  async function toggle() {
+    setSaving(true)
+    setFailed(false)
+    try {
+      const result = await api.setHoliday(token, !enabled)
+      setEnabled(result.new_year)
+    } catch {
+      setFailed(true)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <section className="admin-holiday">
+      <div>
+        <h2 id="holiday-label">{t('adm.holiday')}</h2>
+        <p>{t('adm.holidayHint')}</p>
+        {failed && <p className="leadf__err" role="alert">{t('adm.holidayError')}</p>}
+      </div>
+      {enabled !== undefined && <button type="button" role="switch" aria-checked={enabled}
+        aria-labelledby="holiday-label" onClick={toggle} disabled={saving}>
+        {saving ? <span className="spinner" /> : t(enabled ? 'adm.on' : 'adm.off')}
+        <span className="admin-switch" />
+      </button>}
+    </section>
+  )
+}
+
 function csv(rows: Lead[]) {
   const cols: (keyof Lead)[] = ['id', 'created_at', 'name', 'phone', 'level', 'program', 'score', 'message', 'lang', 'status']
   const esc = (v: unknown) => '"' + String(v ?? '').replace(/"/g, '""') + '"'
@@ -76,6 +115,7 @@ export default function Admin() {
         </div>
       </header>
       {error && <p className="leadf__err" role="alert">{error}</p>}
+      {!loading && !error && <HolidaySwitch token={token} />}
       <p className="admin__count">{t('adm.count', { n: rows.length })}</p>
       <div className="admin__table">
         <table>

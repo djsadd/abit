@@ -70,3 +70,7 @@ class Lead(BaseModel):
 
 class StatusIn(BaseModel):
     status: Status
+
+
+class HolidaySettings(BaseModel):
+    new_year: bool = Field(strict=True)

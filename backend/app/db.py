@@ -18,6 +18,11 @@ CREATE TABLE IF NOT EXISTS leads (
     status     TEXT    NOT NULL DEFAULT 'new'
 );
 CREATE INDEX IF NOT EXISTS leads_created ON leads(created_at DESC);
+CREATE TABLE IF NOT EXISTS site_settings (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    new_year INTEGER NOT NULL CHECK (new_year IN (0, 1))
+);
+INSERT OR IGNORE INTO site_settings (id, new_year) VALUES (1, 1);
 """
 
 COLUMNS = ("id", "created_at", "name", "phone", "level", "program", "score", "message", "lang", "status")
@@ -43,6 +48,14 @@ class Database:
         finally:
             if c is not self._mem:
                 c.close()
+
+    def new_year_enabled(self) -> bool:
+        with self.conn() as c:
+            return bool(c.execute("SELECT new_year FROM site_settings WHERE id = 1").fetchone()[0])
+
+    def set_new_year(self, enabled: bool) -> None:
+        with self.conn() as c:
+            c.execute("UPDATE site_settings SET new_year = ? WHERE id = 1", (enabled,))
 
     def add_lead(self, data: dict) -> dict:
         row = {**data, "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": "new"}

@@ -1,4 +1,10 @@
 {
+  "adm.holiday": "New Year decorations",
+  "adm.holidayHint": "Lights and snow on the applicant website.",
+  "adm.holidayError": "Could not update this setting. Refresh and try again.",
+  "adm.on": "On",
+  "adm.off": "Off",
+  "meta.description": "TAU applicant guide. UNT calculator, programs, grants and documents.",
   "meta.title": "Apply to TAU — applicant guide",
   "app.loading": "Loading…",
   "app.loadErr": "Couldn’t load the data. Check your connection and try again.",

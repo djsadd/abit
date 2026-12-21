@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useLang } from '../lib/hooks'
-import { useStore } from '../lib/store'
 import { LEVELS } from '../types'
 import Icon from './Icon'
 
@@ -49,24 +48,6 @@ function ScrollPulse() {
 }
 
 export default function Header() {
-  const { t } = useTranslation()
-  const { content } = useStore()
-  return (
-    <>
-      <div className="university-bar">
-        <div className="wrap">
-          <a href={content.contacts.links.site} target="_blank" rel="noopener">
-            {t('nav.official')}
-            <span>tau-edu.kz <Icon name="diagonal" size={16} /></span>
-          </a>
-        </div>
-      </div>
-      <MainNav />
-    </>
-  )
-}
-
-function MainNav() {
   const { t, i18n } = useTranslation()
   const { lang } = useLang()
   const location = useLocation()

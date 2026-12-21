@@ -8,6 +8,7 @@ import { StoreProvider } from './lib/store'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
+import Holiday from './components/Holiday'
 
 const Catalog = lazy(() => import('./pages/Catalog'))
 const ProgramPage = lazy(() => import('./pages/ProgramPage'))
@@ -32,6 +33,10 @@ function ScrollManager({ pathname, hash }: { pathname: string; hash: string }) {
 export default function App() {
   const { t } = useTranslation()
   const location = useLocation()
+  useEffect(() => {
+    document.title = t('meta.title')
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'))
+  }, [t])
   const [content, setContent] = useState<Content | null>(null)
   const [failed, setFailed] = useState(false)
 
@@ -63,14 +68,16 @@ export default function App() {
     <StoreProvider content={content}>
       <a className="skip" href="#main">{t('app.skip')}</a>
       <Header />
+      <Holiday initial={content.new_year} />
       <AnimatePresence mode="wait">
         <motion.main id="main" key={location.pathname}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}>
           <Suspense fallback={<div className="loader" role="status">{t('app.loading')}</div>}>
-            <ScrollManager pathname={location.pathname} hash={location.hash} />
+            <ScrollManager key={location.pathname === '/' ? location.key : location.pathname} pathname={location.pathname} hash={location.hash} />
             <Routes location={location}>
               <Route index element={<Home />} />
+              <Route path="abit" element={<Navigate to={{ pathname: '/', search: location.search, hash: location.hash }} replace />} />
               <Route path="programs" element={<Navigate to="/programs/bachelor" replace />} />
               <Route path="programs/:level" element={<Catalog />} />
               <Route path="program/:level/:slug" element={<ProgramPage />} />

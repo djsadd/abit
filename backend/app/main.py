@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from . import content
 from .db import Database
-from .schemas import Lead, LeadIn, Level, Program, Status, StatusIn
+from .schemas import HolidaySettings, Lead, LeadIn, Level, Program, Status, StatusIn
 from .settings import Settings, get_settings
 
 
@@ -56,6 +56,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def health() -> dict:
         return {"status": "ok"}
 
+    @app.get("/api/holiday")
+    def holiday() -> HolidaySettings:
+        return HolidaySettings(new_year=db.new_year_enabled())
+
+    @app.patch("/api/holiday", dependencies=[Depends(require_admin)])
+    def update_holiday(body: HolidaySettings) -> HolidaySettings:
+        db.set_new_year(body.new_year)
+        return body
+
     @app.get("/api/content")
     def get_content() -> dict:
         """Всё, что нужно лендингу, одним запросом."""
@@ -71,6 +80,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "why": content.WHY,
             "contacts": content.CONTACTS,
             "quiz": content.QUIZ,
+            "new_year": db.new_year_enabled(),
         }
 
     @app.get("/api/programs", response_model=list[Program])
